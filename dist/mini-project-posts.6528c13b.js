@@ -207,11 +207,11 @@
       });
     }
   }
-})({"f4I14":[function(require,module,exports,__globalThis) {
+})({"6DHTQ":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 56697;
+var HMR_SERVER_PORT = 1234;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -717,35 +717,65 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 var _postsHbs = require("../templates/posts.hbs");
 var _postsHbsDefault = parcelHelpers.interopDefault(_postsHbs);
-const BASE_URL = "http://localhost:3000/posts";
+const containerPosts = document.getElementById('postsContainer');
+const base = "http://localhost:3000/posts";
 // Отримання списку постів
 async function getPosts() {
     try {
-        const response = await fetch(BASE_URL);
-        const data = response.json();
+        const response = await fetch(base);
+        const data = await response.json();
         return data;
     } catch (error) {
         console.error(error);
     }
 }
 // Створення нового поста
-async function createPost(title, content) {}
+async function createPost(event) {
+    event.preventDefault();
+    const title = event.target.titleInput.value;
+    const content = event.target.contentInput.value;
+    if (!title || !content) return;
+    try {
+        await fetch(base, {});
+    } catch (error) {
+        console.error(error);
+    }
+}
 // Оновлення поста
 async function updatePost(id, title, content) {}
 // Видалення поста
-async function deletePost(id) {}
+async function deletePost(event) {
+    // console.log("event.target", event.target);
+    const button = event.target.closest('[data-action="delete"]');
+    const id = button?.dataset.id;
+    const confirmDelete = confirm("\u0412\u0438 \u0432\u043F\u0435\u0432\u043D\u0435\u043D\u0456, \u0449\u043E \u0445\u043E\u0447\u0435\u0442\u0435 \u0432\u0438\u0434\u0430\u043B\u0438\u0442\u0438 \u0446\u0435\u0439 \u043F\u043E\u0441\u0442?");
+    console.log(confirmDelete);
+    if (!confirmDelete) return;
+    try {
+        await fetch(`${base}/${id}`, {
+            method: 'DELETE'
+        });
+        const posts = await getPosts();
+        renderPosts(posts);
+    } catch (error) {
+        console.error(error);
+    }
+}
 // Додавання коментаря до поста
 async function createComment(postId, comment) {}
 // Оновлення відображення постів на сторінці
-function renderPosts(posts) {}
+function renderPosts(posts) {
+    const markup = (0, _postsHbsDefault.default)(posts);
+    containerPosts.innerHTML = markup;
+}
 // Обробник події для створення поста
-document.getElementById('createPostForm').addEventListener('submit', cb);
-// Обробник події для редагування поста
-document.addEventListener('click', cb);
-// Обробник події для видалення поста
-document.addEventListener('click', cb);
+document.getElementById('createPostForm').addEventListener('submit', createPost);
+// // Обробник події для редагування поста
+// document.addEventListener('click', cb);
+// // Обробник події для видалення поста
+document.addEventListener('click', deletePost);
 // Обробник події для додавання коментаря
-document.addEventListener('submit', cb);
+// document.addEventListener('submit', cb);
 // Запуск додатку
 async function startApp() {
     const posts = await getPosts();
@@ -759,12 +789,146 @@ parcelHelpers.defineInteropFlag(exports);
 var _handlebars = require("handlebars");
 var _handlebarsDefault = parcelHelpers.interopDefault(_handlebars);
 const templateFunction = (0, _handlebarsDefault.default).template({
+    "1": function(container, depth0, helpers, partials, data) {
+        var stack1, helper, alias1 = depth0 != null ? depth0 : container.nullContext || {}, alias2 = container.hooks.helperMissing, alias3 = "function", alias4 = container.escapeExpression, lookupProperty = container.lookupProperty || function(parent, propertyName) {
+            if (Object.prototype.hasOwnProperty.call(parent, propertyName)) return parent[propertyName];
+            return undefined;
+        };
+        return "<div class=\"post\">\r\n    <h2>" + alias4((helper = (helper = lookupProperty(helpers, "title") || (depth0 != null ? lookupProperty(depth0, "title") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+            "name": "title",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 3,
+                    "column": 8
+                },
+                "end": {
+                    "line": 3,
+                    "column": 17
+                }
+            }
+        }) : helper)) + "</h2>\r\n    <p>" + alias4((helper = (helper = lookupProperty(helpers, "content") || (depth0 != null ? lookupProperty(depth0, "content") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+            "name": "content",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 4,
+                    "column": 7
+                },
+                "end": {
+                    "line": 4,
+                    "column": 18
+                }
+            }
+        }) : helper)) + "</p>\r\n    <button class=\"editPostButton\" data-id=\"" + alias4((helper = (helper = lookupProperty(helpers, "id") || (depth0 != null ? lookupProperty(depth0, "id") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+            "name": "id",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 5,
+                    "column": 44
+                },
+                "end": {
+                    "line": 5,
+                    "column": 50
+                }
+            }
+        }) : helper)) + '" data-action="update">\u0420\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u0442\u0438</button>\r\n    <button class="deletePostButton" data-id="' + alias4((helper = (helper = lookupProperty(helpers, "id") || (depth0 != null ? lookupProperty(depth0, "id") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+            "name": "id",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 6,
+                    "column": 46
+                },
+                "end": {
+                    "line": 6,
+                    "column": 52
+                }
+            }
+        }) : helper)) + '" data-action="delete">\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438</button>\r\n    <div class="commentsContainer" data-id="' + alias4((helper = (helper = lookupProperty(helpers, "id") || (depth0 != null ? lookupProperty(depth0, "id") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+            "name": "id",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 7,
+                    "column": 44
+                },
+                "end": {
+                    "line": 7,
+                    "column": 50
+                }
+            }
+        }) : helper)) + '">\r\n        <h3>\u041A\u043E\u043C\u0435\u043D\u0442\u0430\u0440\u0456:</h3>\r\n        <ul>\r\n' + ((stack1 = lookupProperty(helpers, "each").call(alias1, depth0 != null ? lookupProperty(depth0, "comments") : depth0, {
+            "name": "each",
+            "hash": {},
+            "fn": container.program(2, data, 0),
+            "inverse": container.noop,
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 10,
+                    "column": 0
+                },
+                "end": {
+                    "line": 12,
+                    "column": 9
+                }
+            }
+        })) != null ? stack1 : "") + '        </ul>\r\n        <form class="createCommentForm">\r\n            <input type="text"\r\n                class="comentInput"\r\n                placeholder="\u041D\u043E\u0432\u0438\u0439 \u043A\u043E\u043C\u0435\u043D\u0442\u0430\u0440"\r\n                required\r\n            />\r\n            <button type="submit">\u0414\u043E\u0434\u0430\u0442\u0438 \u043A\u043E\u043C\u0435\u043D\u0442\u0430\u0440</button>\r\n        </form>\r\n    </div>\r\n</div>\r\n';
+    },
+    "2": function(container, depth0, helpers, partials, data) {
+        var helper, lookupProperty = container.lookupProperty || function(parent, propertyName) {
+            if (Object.prototype.hasOwnProperty.call(parent, propertyName)) return parent[propertyName];
+            return undefined;
+        };
+        return "            <li>" + container.escapeExpression((helper = (helper = lookupProperty(helpers, "body") || (depth0 != null ? lookupProperty(depth0, "body") : depth0)) != null ? helper : container.hooks.helperMissing, typeof helper === "function" ? helper.call(depth0 != null ? depth0 : container.nullContext || {}, {
+            "name": "body",
+            "hash": {},
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 11,
+                    "column": 16
+                },
+                "end": {
+                    "line": 11,
+                    "column": 24
+                }
+            }
+        }) : helper)) + "</li>\r\n";
+    },
     "compiler": [
         8,
         ">= 4.3.0"
     ],
     "main": function(container, depth0, helpers, partials, data) {
-        return '<div class="post">\r\n    <h2></h2>\r\n    <p></p>\r\n    <button class="editPostButton" data-id="\u0420\u0435\u0434\u0430\u0433\u0443\u0432\u0430\u0442\u0438"></button>\r\n    <button class="deletePostButton" data-id="">\u0412\u0438\u0434\u0430\u043B\u0438\u0442\u0438</button>\r\n    <div class="commentsContainer" data-id="">\r\n        <h3>\u041A\u043E\u043C\u0435\u043D\u0442\u0430\u0440\u0456:</h3>\r\n        <ul>\r\n            <li></li>\r\n        </ul>\r\n        <form class="createCommentForm">\r\n            <input type="text"\r\n            class="comentInput"\r\n            placeholder=""\r\n            required\r\n            />\r\n            <button type="submit">\u0414\u043E\u0434\u0430\u0442\u0438 \u043A\u043E\u043C\u0435\u043D\u0442\u0430\u0440</button>\r\n        </form>\r\n    </div>\r\n</div>';
+        var stack1, lookupProperty = container.lookupProperty || function(parent, propertyName) {
+            if (Object.prototype.hasOwnProperty.call(parent, propertyName)) return parent[propertyName];
+            return undefined;
+        };
+        return (stack1 = lookupProperty(helpers, "each").call(depth0 != null ? depth0 : container.nullContext || {}, depth0, {
+            "name": "each",
+            "hash": {},
+            "fn": container.program(1, data, 0),
+            "inverse": container.noop,
+            "data": data,
+            "loc": {
+                "start": {
+                    "line": 1,
+                    "column": 0
+                },
+                "end": {
+                    "line": 24,
+                    "column": 9
+                }
+            }
+        })) != null ? stack1 : "";
     },
     "useData": true
 });
@@ -11972,6 +12136,6 @@ exports.export = function(dest, destName, get) {
     });
 };
 
-},{}]},["f4I14","6kb64"], "6kb64", "parcelRequire656e", {})
+},{}]},["6DHTQ","6kb64"], "6kb64", "parcelRequire656e", {})
 
 //# sourceMappingURL=mini-project-posts.6528c13b.js.map
