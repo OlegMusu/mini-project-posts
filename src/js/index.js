@@ -4,31 +4,6 @@ const containerPosts = document.getElementById('postsContainer');
 
 const fetchPostsBtn = document.querySelector('.btn');
 
-fetchPostsBtn.addEventListener('click', async () => {
-    try {
-        const posts = await fetchPosts();
-        renderPosts(posts);
-    } catch (error) {
-        console.log(error)
-    }
-});
-
-async function fetchPosts() {
-    const response = await axios.get(
-        "https://jsonplaceholder.typicode.com/posts?_limit=5"
-    );
-    return response.data;
-};
-
-function renderPosts(posts) {
-    const markup = posts
-        .map(({ id, title, body, userId }) => {
-            return `<div id="postsContainer">${title}</div>`;
-        })
-        .join('');
-    containerPosts.innerHTML = markup;
-}
-
 const base = "http://localhost:3000/posts";
 
 // Отримання списку постів
@@ -94,6 +69,32 @@ async function createComment(postId, comment) {
 }
 
 // Оновлення відображення постів на сторінці
+
+// function renderPosts(posts) {
+//     const markup = templatePosts(posts);
+//     containerPosts.innerHTML = markup;
+// }
+
+fetchPostsBtn.addEventListener('click', async () => {
+    try {
+        const posts = await fetchPosts();
+        renderPosts(posts);
+    } catch (error) {
+        console.log(error)
+    }
+});
+
+async function fetchPosts() {
+    const params = new URLSearchParams({
+        _limit: 5,
+        _page: 1
+    });
+
+    const response = await axios.get(
+        "https://jsonplaceholder.typicode.com/posts?${params}"
+    );
+    return response.data;
+};
 
 function renderPosts(posts) {
     const markup = templatePosts(posts);
