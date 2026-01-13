@@ -91,7 +91,7 @@ async function fetchPosts() {
     });
 
     const response = await axios.get(
-        "https://jsonplaceholder.typicode.com/posts?${params}"
+        `https://jsonplaceholder.typicode.com/posts?${params}`
     );
     return response.data;
 };
